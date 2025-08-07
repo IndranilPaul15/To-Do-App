@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %} Update - Your To Do App {% endblock title %}
+{% block body %}
+
+<div class="container">
+    <h2 class="my-2">Update Todos</h2>
+    <form action="/update/{{todo.sl}}" method="POST" class="text-center">
+        <div class="mb-3 text-start">
+            <label for="title" class="form-label">Enter Your Task</label>
+            <input type="text" class="form-control" id="title" name="title" value="{{todo.title}}"
+                aria-describedby="titleqoute">
+            <div id="titleqoute" class="form-text">
+                &quot;A journey of a thousand miles begins with a single
+                step.&quot; - Lao Tzu
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+</div>
+{% endblock body %}

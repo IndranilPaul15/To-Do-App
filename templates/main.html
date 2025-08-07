@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %} Home - My To Do App {% endblock title %}
+{% block body %}
+<div class="container">
+    <h2 class="my-2">Add Todos</h2>
+    <form action="/" method="POST" class="text-center">
+        <div class="mb-3 text-start">
+            <label for="title" class="form-label">Enter Your Task</label>
+            <input type="text" class="form-control" id="title" name="title" aria-describedby="titleqoute">
+            <div id="titleqoute" class="form-text">&quot;A journey of a thousand miles begins with a single
+                step.&quot; - Lao Tzu</div>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
+<div class="container">
+    <h2 class="m-2">My Todos</h2>
+    <table class="table text-center">
+        {% if alltodo|length==0 %}
+        No Tasks Added
+        {% else %}
+        <thead>
+            <tr>
+                <th scope="col">SL.</th>
+                <th scope="col">Title</th>
+                <th scope="col">Date & Time</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for todo in alltodo %}
+            <tr>
+                <th scope="row">{{loop.index}}</th>
+                <td>{{todo.title}}</td>
+                <td>{{ todo.date_created.strftime('%d-%b-%y; %I:%M %p') }}</td>
+                <td>
+                    <a href="/update/{{todo.sl}}" class="btn btn-outline-primary" role="button">EDIT</a>
+                    <a href="/delete/{{todo.sl}}" class="btn btn-outline-danger" role="button">DEL</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        {% endif %}
+    </table>
+</div>
+{% endblock body %}
